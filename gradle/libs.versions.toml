@@ -78,3 +78,22 @@ template-commonMain = [
 rust-lang-commonMain = [
   "rust-lang-kotlin",
 ]
+ecdsa-kotlin-der-featureMain = [
+  "asn1-kotlin",
+  "primeorder-kotlin",
+  "rust-lang-kotlin",
+]
+ecdsa-kotlin-dev-featureTest = [
+  "primeorder-kotlin",
+  "rust-lang-kotlin",
+  "sha2-kotlin",
+]
+ecdsa-kotlin-dev-featureMain = [
+  "primeorder-kotlin",
+]
+ecdsa-kotlin-algorithm-featureMain = [
+  "digest-kotlin",
+  "primeorder-kotlin",
+  "rfc6979-kotlin",
+  "rust-lang-kotlin",
+]
