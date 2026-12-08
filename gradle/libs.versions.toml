@@ -1,0 +1,80 @@
+[versions]
+kotlin = "2.4.21"
+coroutines = "1.11.0"
+serialization = "1.13.0"
+datetime = "0.8.0"
+collectionsImmutable = "0.5.2"
+androidKmp = "9.5.3"
+detekt = "2.0.0-alpha.6"
+ktlint = "14.2.0"
+ktlintEngine = "1.8.0"
+kotlinxBenchmark = "0.5.0"
+
+androidxTestRunner = "1.7.0"
+
+rustLang = "0.3.5"
+primeorder = "0.1.0"
+rfc6979 = "0.1.0"
+asn1 = "0.1.0"
+hmac = "0.1.3"
+digest = "0.1.1"
+constantTimeEq = "0.1.2"
+getrandom = "0.1.1"
+zeroize = "0.1.2"
+sha2 = "0.1.3-rustls-context-20261104"
+
+[plugins]
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
+android-kmp = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinx-benchmark = { id = "org.jetbrains.kotlinx.benchmark", version.ref = "kotlinxBenchmark" }
+kotlin-allopen = { id = "org.jetbrains.kotlin.plugin.allopen", version.ref = "kotlin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "collectionsImmutable" }
+kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-runtime", version.ref = "kotlinxBenchmark" }
+
+androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
+
+rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+primeorder-kotlin = { module = "io.github.kotlinmania:primeorder-kotlin", version.ref = "primeorder" }
+rfc6979-kotlin = { module = "io.github.kotlinmania:rfc6979-kotlin", version.ref = "rfc6979" }
+asn1-kotlin = { module = "io.github.kotlinmania:asn1-kotlin", version.ref = "asn1" }
+hmac-kotlin = { module = "io.github.kotlinmania:hmac-kotlin", version.ref = "hmac" }
+digest-kotlin = { module = "io.github.kotlinmania:digest-kotlin", version.ref = "digest" }
+constant-time-eq-kotlin = { module = "io.github.kotlinmania:constant-time-eq-kotlin", version.ref = "constantTimeEq" }
+getrandom-kotlin = { module = "io.github.kotlinmania:getrandom-kotlin", version.ref = "getrandom" }
+zeroize-kotlin = { module = "io.github.kotlinmania:zeroize-kotlin", version.ref = "zeroize" }
+sha2-kotlin = { module = "io.github.kotlinmania:sha2-kotlin", version.ref = "sha2" }
+
+[bundles]
+ecdsa-commonMainApi = [
+  "primeorder-kotlin",
+]
+ecdsa-commonMain = [
+  "rust-lang-kotlin",
+  "rfc6979-kotlin",
+  "asn1-kotlin",
+  "hmac-kotlin",
+  "digest-kotlin",
+  "constant-time-eq-kotlin",
+  "getrandom-kotlin",
+  "zeroize-kotlin",
+]
+ecdsa-commonTest = [
+  "sha2-kotlin",
+]
+template-commonMain = [
+  "kotlinx-coroutines-core",
+  "collections-immutable",
+]
+rust-lang-commonMain = [
+  "rust-lang-kotlin",
+]
